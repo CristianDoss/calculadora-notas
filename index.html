@@ -10124,6 +10124,9 @@ html.lenis body {
 .nt-av_head h3{margin:0;font-size:3em;font-weight:500;letter-spacing:-.03em;line-height:1}
 .nt-av_head h3 small{display:block;margin-top:.5em;font-size:.33em;letter-spacing:-.02em;color:var(--dim)}
 .nt-score{margin:0;text-align:right;font-size:1em;color:var(--dim)}
+/* Safari (iPhone) cortava a ponta da primeira e da última letra dos textos grandes com espaçamento negativo:
+   folga lateral na caixa (padding compensado por margem negativa, nada sai do lugar) e sem o corte vertical do texto */
+.nt-av_head h3,.nt-score b,.nt-big,.nt-hero h1,.nt-calc_head h2{padding-inline:.08em;margin-inline:-.08em!important;text-box-trim:none}
 .nt-score b{display:block;margin-top:.35em;font:400 3.4em/1 TWKEverett,Arial,sans-serif;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
 .nt-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.25em}
 .nt-fields.dois > .nt-f:first-child{grid-column:1 / -1}
@@ -10215,7 +10218,7 @@ html.lenis body {
 }
 @media (max-width:479px){
   /* celular: escala base menor (o site original crescia demais aqui) e tudo mais compacto */
-  :root{--size-container-ideal:450}
+  :root{--size-container-ideal:490}
   .nt-hero{padding:7em 0 2.5em}
   .nt-hero_text{gap:1.25em}
   .nt-hero h1{font-size:2.6em;line-height:.98}
@@ -10268,8 +10271,8 @@ html.lenis body {
       <div class="nt-hero_grid">
         <div class="nt-hero_text">
           <p class="nt-kicker" style="margin:0"><span class="ts-16px color-blue">Calculadora do Doss</span><span class="nt-at">@cristianflpd</span></p>
-          <h1 class="h1-81px mob_56px">Quanto falta<br>para fechar 70</h1>
-          <div class="mw-470"><p class="ts-18px dim" style="margin:0">Digite as notas da AV1 e da AV2. A média final, ou quanto você precisa tirar no que falta, aparece na hora.</p></div>
+          <h1 class="h1-81px mob_56px">Calcule sua nota<br>do semestre</h1>
+          <div class="mw-470"><p class="ts-18px dim" style="margin:0">Digite as notas da AV1 e da AV2.</p></div>
           <div class="nt-spec lbl" aria-label="Pesos">
             <span>Teórica × 0,6</span><span id="spec-p">Prática × 0,4</span><span>Final = (AV1 + AV2) ÷ 2</span>
           </div>
@@ -10291,12 +10294,11 @@ html.lenis body {
       <div class="nt-calc_head">
         <div>
           <h2 id="h-notas" data-reveal="" class="h2-48px mob_39px">Suas notas</h2>
-          <p class="lbl dim">Em branco = prova que ainda não fez</p>
         </div>
         <label class="nt-toggle" for="dois">
           <input type="checkbox" id="dois">
           <span class="nt-toggle_box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2"/></svg></span>
-          <span class="nt-toggle_t">Tenho 2 notas práticas<small>A prática de cada AV vira a média das duas</small></span>
+          <span class="nt-toggle_t">Tenho 2 notas práticas</span>
         </label>
       </div>
 
@@ -10304,14 +10306,14 @@ html.lenis body {
         <div class="nt-stack">
           <section class="nt-av" aria-labelledby="h-av1">
             <div class="nt-av_head">
-              <h3 id="h-av1" translate="no">AV1<small class="lbl">Prova 1</small></h3>
+              <h3 id="h-av1" translate="no">AV1</h3>
               <p class="nt-score lbl">Nota <b id="o-av1">—</b></p>
             </div>
             <div class="nt-fields" id="f-av1"></div>
           </section>
           <section class="nt-av" aria-labelledby="h-av2">
             <div class="nt-av_head">
-              <h3 id="h-av2" translate="no">AV2<small class="lbl">Prova 2</small></h3>
+              <h3 id="h-av2" translate="no">AV2</h3>
               <p class="nt-score lbl">Nota <b id="o-av2">—</b></p>
             </div>
             <div class="nt-fields" id="f-av2"></div>
@@ -10358,7 +10360,7 @@ html.lenis body {
   const campo = (id, nome) => `
     <div class="nt-f" id="${id}-box">
       <label for="${id}"><span class="cube-14"></span><span id="${id}-nome"></span> <span class="lbl" id="${id}-peso"></span></label>
-      <input class="nt-n" id="${id}" inputmode="decimal" placeholder="0 a 100…" autocomplete="off" aria-describedby="${id}-e">
+      <input class="nt-n" id="${id}" inputmode="decimal" autocomplete="off" aria-describedby="${id}-e">
       <div class="nt-hits lbl">
         <label for="${id}q">Acertos <span class="sr">de 20</span></label>
         <div class="nt-stepper">
@@ -10472,23 +10474,19 @@ html.lenis body {
         : (CUT - fin > 1 + EPS ? 'Faltaram <b>' : 'Faltou <b>') + pontos(CUT - fin) + '</b> na média final.';
     } else {
       const need = (CUT - got) / wLeft;
-      const list = missing.length === F.length ? 'todas as provas' : missing.join(', ').replace(/, ([^,]*)$/, ' e $1');
       setLabel(missing.length === 1 ? 'Você precisa tirar na ' + missing[0] : 'Nota mínima em cada prova que falta');
       setFill(got, '');
       if (need <= EPS) {
         setBig('0', 'ok'); setStatus('Já está aprovado', 'ok');
-        $('o-note').innerHTML = 'Mesmo zerando ' + list + ', a média fica em <b>' + fmt(got) + '</b>.';
+        $('o-note').innerHTML = 'Mesmo zerando, a média fica em <b>' + fmt(got) + '</b>.';
       } else if (need > 100 + EPS) {
         setBig(fmt(up1(need)), 'bad'); setStatus('Não dá mais para chegar a 70', 'bad');
-        $('o-note').innerHTML = 'Tirando 100 em ' + list + ', a média chega a <b>' + fmt(got + 100 * wLeft) + '</b>.';
+        $('o-note').innerHTML = 'Tirando 100, a média chega a <b>' + fmt(got + 100 * wLeft) + '</b>.';
       } else {
-        const q = Math.ceil(need / QV - EPS), pts = q * QV;
+        const q = Math.ceil(need / QV - EPS);
         setBig(fmt(up1(need)), '');
         setStatus('Acertar ' + q + ' de ' + QN + ' questões' + (missing.length > 1 ? ' em cada' : ''), '');
-        $('o-note').innerHTML = (missing.length === 1
-          ? 'Acertando ' + q + ' questões você faz <b>' + pts + ' pontos</b> e a média final fica em <b>' + fmt(got + pts * wLeft) + '</b>.'
-          : 'Acertando ' + q + ' questões (' + pts + ' pontos) em ' + list + ', a média final fica em <b>' + fmt(got + pts * wLeft) + '</b>. Se for melhor numa, pode acertar menos na outra.')
-          + ' Cada questão vale ' + QV + ' pontos.';
+        $('o-note').innerHTML = 'Acertar <b>' + q + ' questões</b> é o mínimo. Cada questão vale ' + QV + ' pontos.';
       }
     }
 
