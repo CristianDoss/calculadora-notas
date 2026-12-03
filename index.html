@@ -10214,12 +10214,39 @@ html.lenis body {
   .nt-nav_left{padding:.6em .5em}
 }
 @media (max-width:479px){
-  .nt-hero{padding-top:9em}
-  .nt-hero h1{font-size:3.25em;line-height:.95}
+  /* celular: escala base menor (o site original crescia demais aqui) e tudo mais compacto */
+  :root{--size-container-ideal:450}
+  .nt-hero{padding:7em 0 2.5em}
+  .nt-hero_text{gap:1.25em}
+  .nt-hero h1{font-size:2.6em;line-height:.98}
+  .nt-hero_text > p{font-size:1em}
+  .nt-spec{margin-top:0}
+  .nt-spec span{font-size:.85em;padding:.5em .65em}
+  .nt-lego{width:8.5em}
+  .nt-calc{padding:3em 0 2.5em}
+  .nt-calc_head{margin-bottom:1.5em;gap:1em}
+  .nt-grid,.nt-stack{gap:.75em}
+  .nt-toggle{padding:.75em .9em}
   .nt-fields{grid-template-columns:minmax(0,1fr)}
-  .nt-av{padding:1.5em .5em .5em}
-  .nt-res{padding:2.75em 1.25em 1.25em}
-  .nt-big{font-size:7em}
+  .nt-av{padding:1.25em .4em .4em;gap:1em}
+  .nt-av_head{padding:0 .6em}
+  .nt-av_head h3{font-size:2.25em}
+  .nt-score b{font-size:2.5em;margin-top:.15em}
+  /* campo: nome em cima, nota e acertos na mesma linha */
+  .nt-f{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6em .5em;padding:.85em}
+  .nt-f > label,.nt-f > .nt-err{grid-column:1 / -1}
+  .nt-f > label{font-size:1em}
+  .nt-n{font-size:1.9em;height:1.5em}
+  .nt-hits > label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nt-step{width:2.4em;height:2.65em}
+  .nt-q{width:1.7em;height:2.2em;font-size:1.2em}
+  .nt-of{width:1.9em}
+  .nt-res{padding:2em 1em 1em}
+  .nt-k{min-height:0}
+  .nt-big{font-size:5em}
+  .nt-rule{margin:1.75em 0 2em}
+  .nt-dock{min-height:3.25em;padding:.4em .9em}
+  .nt-dock .nt-big{font-size:2em}
   .nt-dock .nt-pill{display:none}
 }
 @media (prefers-reduced-motion:reduce){.nt *{transition:none!important}}
